@@ -1828,10 +1828,10 @@ Views.reports = function () {
 
 function tatCard() {
   const d = Store.data;
-  const done = d.visits.filter((v) => v.approvedAt && v.createdAt);
+  const done = d.visits.filter((v) => v.approvedAt && (v.collectedAt || v.createdAt));
   const bySection = {};
   done.forEach((v) => {
-    const mins = (new Date(v.approvedAt) - new Date(v.createdAt)) / 60000;
+    const mins = (new Date(v.approvedAt) - new Date(v.collectedAt || v.createdAt)) / 60000;
     if (!isFinite(mins) || mins < 0) return;
     (v.items || []).forEach((it) => {
       const sec = it.section || 'غير محدد';
@@ -1847,9 +1847,9 @@ function tatCard() {
   }).join('');
   return `<div class="card" style="margin-top:16px">
     <div class="card-head"><h3>زمن الإنجاز (TAT)</h3><span class="spacer"></span><span class="chip ${late.length ? 'bad' : 'ok'}">${late.length ? late.length + ' زيارة متأخرة دلوقتي' : 'مفيش متأخرات'}</span></div>
-    <div class="table-wrap"><table class="tbl"><thead><tr><th>القسم</th><th>عدد التحاليل المعتمدة</th><th>متوسط الزمن من الاستلام للاعتماد</th></tr></thead>
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>القسم</th><th>عدد التحاليل المعتمدة</th><th>متوسط الزمن من سحب العينة للاعتماد</th></tr></thead>
     <tbody>${rows || `<tr><td colspan="3">${emptyState('لسه مفيش تقارير معتمدة كفاية لحساب الزمن', 'clock')}</td></tr>`}</tbody></table></div>
-    <div class="muted" style="font-size:11.5px;padding:10px 16px">الزمن محسوب من وقت إنشاء الزيارة لحد اعتماد النتيجة، على كل التحاليل المعتمدة.</div>
+    <div class="muted" style="font-size:11.5px;padding:10px 16px">الزمن محسوب من وقت سحب العينة (أو إنشاء الزيارة لو مفيش سحب مسجّل) لحد اعتماد النتيجة، على كل التحاليل المعتمدة.</div>
   </div>`;
 }
 
