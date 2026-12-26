@@ -3387,7 +3387,7 @@ window.addEventListener('hashchange', () => { parseHash(); renderView(); });
       try { localStorage.removeItem('diagno-data'); } catch (e) {}
       try { if (typeof blankData === 'function') { Store.data = blankData(); Store.migrate(); } } catch (e) {}
       document.getElementById('view').innerHTML = '';
-      showCloudLogin();
+      showLogin();
     }
   } else if (!session && !restored) {
     document.getElementById('view').innerHTML = '';
