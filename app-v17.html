@@ -2026,7 +2026,7 @@ Views.cash = function () {
       <td class="num" style="color:${rest > 0 ? 'var(--red-700)' : 'var(--green)'}">${fmtMoney(rest)}</td>
       <td class="num muted">${fmtTime(p.at)}</td>
       <td class="num muted">${esc(p.by || '—')}</td>
-      <td><button class="btn btn-sm" onclick="printInvoice('${p.visitId}')">${icon('printer')}</button></td>
+      <td><button class="btn btn-sm" onclick="printInvoice('${p.visitId}')">${icon('printer')} فاتورة</button></td>
     </tr>`;
   }).join('');
   return `
